@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adip Prasetyo — Full-Stack Web Developer | apcode</title>
+  <meta name="description" content="Portofolio resmi Adip Prasetyo — Full-Stack Web Developer (PHP 8, Laravel 12, JavaScript, TypeScript, Angular, MySQL/MariaDB). Membangun sistem informasi dan aplikasi web end-to-end." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Initialization Before Render to Prevent Flash -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#tentang" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-mono font-bold text-sm shadow-sm group-hover:bg-blue-700 transition">
+            &lt;/&gt;
+          </span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5">
+            <span class="font-mono font-bold text-base tracking-tight text-slate-900 dark:text-white">apcode</span>
+            <span class="hidden sm:inline text-slate-400 dark:text-slate-600">/</span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Adip Prasetyo</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#tentang" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Tentang</a>
+          <a href="#keahlian" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Keahlian</a>
+          <a href="#proyek" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Proyek</a>
+          <a href="#pengalaman" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Pengalaman</a>
+          <a href="#pendidikan" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Pendidikan</a>
+          <a href="#kontak" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Kontak</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Ganti tema gelap atau terang"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="hidden dark:block w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="block dark:hidden w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1 text-sm font-medium">
+        <a href="#tentang" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Tentang</a>
+        <a href="#keahlian" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Keahlian</a>
+        <a href="#proyek" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Proyek</a>
+        <a href="#pengalaman" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Pengalaman</a>
+        <a href="#pendidikan" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Pendidikan</a>
+        <a href="#kontak" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="tentang" class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <!-- Subtle Background Grid Decoration -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-60"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Intro & CTA -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span>Open to Work • Full-Stack / Back-End / Front-End Developer (Remote &amp; On-site)</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Adip Prasetyo
+              </h1>
+              <p class="font-mono text-sm sm:text-base font-semibold text-blue-600 dark:text-blue-400">
+                Full-Stack Web Developer (PHP, Laravel 12, JavaScript, TypeScript, MySQL)
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              Lulusan S1 Pendidikan Teknologi Informasi (<strong class="font-semibold text-slate-900 dark:text-white">IPK 3.71/4.00</strong>) dengan pengalaman merancang, membangun, dan men-deploy aplikasi web <em>end-to-end</em>, RESTful API, serta arsitektur database relasional untuk digitalisasi operasional bisnis dan institusi.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#proyek"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm shadow-blue-600/20 transition"
+              >
+                <span>Lihat Studi Kasus Proyek</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/Prasetyoadip7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-sm transition"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+                <span>GitHub (Prasetyoadip7)</span>
+              </a>
+
+              <a
+                href="https://wa.me/6285832163528"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm transition"
+              >
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+                </svg>
+                <span>WhatsApp (+62 858-3216-3528)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Developer Terminal / Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-xl overflow-hidden">
+              <!-- Terminal Top Bar -->
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-800/90 border-b border-slate-700/80">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">developer.config.json</span>
+                <span class="w-6"></span>
+              </div>
+
+              <!-- Terminal JSON Content -->
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <pre class="text-slate-300"><code>{
+  <span class="text-sky-400">"name"</span>: <span class="text-emerald-400">"Adip Prasetyo"</span>,
+  <span class="text-sky-400">"brand"</span>: <span class="text-emerald-400">"apcode"</span>,
+  <span class="text-sky-400">"roles"</span>: [
+    <span class="text-amber-300">"Full-Stack Web Developer"</span>,
+    <span class="text-amber-300">"Back-End Developer"</span>,
+    <span class="text-amber-300">"Front-End Developer"</span>
+  ],
+  <span class="text-sky-400">"coreStack"</span>: [
+    <span class="text-emerald-400">"PHP 8"</span>, <span class="text-emerald-400">"Laravel 12"</span>,
+    <span class="text-emerald-400">"JavaScript"</span>, <span class="text-emerald-400">"TypeScript"</span>,
+    <span class="text-emerald-400">"Angular"</span>, <span class="text-emerald-400">"MySQL/MariaDB"</span>
+  ],
+  <span class="text-sky-400">"productionApps"</span>: [
+    <span class="text-purple-400">"onefinance-app.web.id"</span>,
+    <span class="text-purple-400">"siamuapp.my.id"</span>
+  ],
+  <span class="text-sky-400">"location"</span>: <span class="text-emerald-400">"OKU Timur, Sumsel"</span>,
+  <span class="text-sky-400">"workMode"</span>: <span class="text-emerald-400">"Remote / On-site"</span>
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEAHLIAN TEKNIS (TECH STACK) ==================== -->
+    <section id="keahlian" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Kompetensi Teknis</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Tech Stack &amp; Arsitektur Pengembangan
+          </h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Penguasaan teknologi dari sisi <em>server-side</em>, perancangan skema basis data relasional, hingga antarmuka pengguna yang responsif.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Category 1: Back-End Development -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 hover:border-blue-500/50 transition">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="6" rx="2"></rect>
+                  <rect x="2" y="15" width="20" height="6" rx="2"></rect>
+                  <path stroke-linecap="round" d="M6 6h.01M6 18h.01"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Back-End Development</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">PHP 8</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Laravel 12</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">RESTful API</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Ruby on Rails</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Authentication &amp; RBAC</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Composer</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Front-End Development -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 hover:border-blue-500/50 transition">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path stroke-linecap="round" d="M3 9h18M9 20V9"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Front-End Development</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">JavaScript (ES6+)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">TypeScript</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Angular</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">HTML5</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">CSS3</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Responsive Web Design</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Blade Templating</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Database & Arsitektur -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 hover:border-blue-500/50 transition">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Database &amp; Arsitektur</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">MySQL</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">MariaDB</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Relational Database Design</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Query Optimization</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Multi-Branch Data Synchronization</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools & Metodologi -->
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 hover:border-blue-500/50 transition">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 rounded-xl bg-amber-600/10 text-amber-600 dark:text-amber-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Tools &amp; Metodologi</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Git</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">GitHub</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Android Studio</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Extreme Programming (XP)</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">SDLC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROYEK UNGGULAN (FEATURED PROJECTS) ==================== -->
+    <section id="proyek" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Studi Kasus &amp; Karya</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Proyek Unggulan (Featured Projects)
+            </h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+              Aplikasi web produksi yang dirancang untuk menyelesaikan permasalahan bisnis dan manajemen data secara nyata.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div role="tablist" aria-label="Filter kategori proyek" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm">
+              Semua
+            </button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800">
+              Full-Stack
+            </button>
+            <button type="button" data-filter="backend" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800">
+              Back-End
+            </button>
+            <button type="button" data-filter="frontend" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800">
+              Front-End
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Project 1: OneFinance -->
+          <article data-categories="fullstack backend frontend" class="project-card flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/50 transition">
+            <div>
+              <!-- Decorative Header Preview -->
+              <div class="h-40 bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 p-5 flex flex-col justify-between text-white relative overflow-hidden">
+                <div class="flex items-center justify-between z-10">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm font-mono text-xs font-medium">SaaS Web App</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> Live Production
+                  </span>
+                </div>
+                <div class="z-10">
+                  <p class="font-mono text-xs text-blue-200">onefinance-app.web.id</p>
+                  <h3 class="text-xl font-bold tracking-tight mt-0.5">OneFinance</h3>
+                </div>
+                <div aria-hidden="true" class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">
+                    Sistem Informasi Koperasi Multi-Cabang
+                  </h4>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Aplikasi manajemen operasional koperasi berbasis cloud dengan sinkronisasi data antar-cabang terpusat, manajemen nasabah &amp; pinjaman, kalkulasi angsuran otomatis, penjadwalan daftar tagihan mingguan (DKH), dan validasi transaksi.
+                  </p>
+                </div>
+
+                <!-- Tech Stack Pills -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">PHP 8</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">Laravel 12</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">MySQL</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">JavaScript</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">REST API</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-project="onefinance"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition"
+              >
+                <span>Detail Studi Kasus</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <a
+                href="https://onefinance-app.web.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                <span>Kunjungi App</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: SIAMU -->
+          <article data-categories="fullstack backend frontend" class="project-card flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/50 transition">
+            <div>
+              <!-- Decorative Header Preview -->
+              <div class="h-40 bg-gradient-to-br from-emerald-700 via-teal-600 to-cyan-800 p-5 flex flex-col justify-between text-white relative overflow-hidden">
+                <div class="flex items-center justify-between z-10">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm font-mono text-xs font-medium">Academic System</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> Live Production
+                  </span>
+                </div>
+                <div class="z-10">
+                  <p class="font-mono text-xs text-teal-100">siamuapp.my.id</p>
+                  <h3 class="text-xl font-bold tracking-tight mt-0.5">SIAMU</h3>
+                </div>
+                <div aria-hidden="true" class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">
+                    Sistem Informasi Akademik Sekolah Berbasis Web
+                  </h4>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Platform administrasi akademik terintegrasi untuk pengelolaan data siswa, guru, kelas, mata pelajaran, jadwal, nilai akademik, antarmuka responsif <em>mobile-friendly</em>, serta hak akses bertingkat (RBAC).
+                  </p>
+                </div>
+
+                <!-- Tech Stack Pills -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">PHP</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">Laravel</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">MySQL/MariaDB</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">JavaScript</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">XP Method</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-project="siamu"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition"
+              >
+                <span>Detail Studi Kasus</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <a
+                href="https://siamuapp.my.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                <span>Kunjungi App</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: apcode -->
+          <article data-categories="fullstack backend frontend" class="project-card flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/50 transition">
+            <div>
+              <!-- Decorative Header Preview -->
+              <div class="h-40 bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 p-5 flex flex-col justify-between text-white relative overflow-hidden">
+                <div class="flex items-center justify-between z-10">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm font-mono text-xs font-medium">Custom Solutions</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/25 border border-blue-300/40 text-blue-100 text-xs font-medium">
+                    Web &amp; Mobile
+                  </span>
+                </div>
+                <div class="z-10">
+                  <p class="font-mono text-xs text-slate-300">github.com/Prasetyoadip7</p>
+                  <h3 class="text-xl font-bold tracking-tight mt-0.5 font-mono">apcode</h3>
+                </div>
+                <div aria-hidden="true" class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white">
+                    Layanan Pengembangan Sistem Informasi &amp; Aplikasi Kustom
+                  </h4>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Digitalisasi alur kerja bisnis dan UMKM melalui pengembangan sistem informasi berbasis web, arsitektur REST API, dan integrasi aplikasi mobile sesuai kebutuhan operasional klien.
+                  </p>
+                </div>
+
+                <!-- Tech Stack Pills -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">Laravel 12</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">Angular</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">REST API</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">Android Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                data-project="apcode"
+                class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition"
+              >
+                <span>Detail Studi Kasus</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <a
+                href="https://github.com/Prasetyoadip7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                <span>Repositori</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PENGALAMAN KERJA & PENDIDIKAN ==================== -->
+    <section id="pengalaman" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Work Experience Column -->
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Rekam Jejak</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">
+              Pengalaman Kerja
+            </h2>
+
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-8">
+              <!-- Experience 1 -->
+              <div class="relative pl-7">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-slate-950"></span>
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Freelance Full-Stack Web Developer</h3>
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-xs font-semibold">
+                      Jan 2024 – Sekarang
+                    </span>
+                  </div>
+                  <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-3">apcode</p>
+                  <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+                    <li>Merancang, mengembangkan, dan melakukan <em>deployment</em> aplikasi web kustom serta sistem informasi produksi berbasis Laravel, PHP, JavaScript, dan MySQL.</li>
+                    <li>Membangun arsitektur <em>back-end</em>, RESTful API, dan skema database relasional terstruktur untuk mendukung digitalisasi alur kerja bisnis klien.</li>
+                    <li>Menjamin antarmuka web berjalan responsif, aman, dan mudah dioperasikan pada perangkat desktop maupun mobile.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Experience 2 -->
+              <div class="relative pl-7">
+                <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white">Web Developer &amp; Collection Operations (Part-Time)</h3>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold">
+                      Feb 2025 – Nov 2025
+                    </span>
+                  </div>
+                  <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-3">CV ONE FINANCE</p>
+                  <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+                    <li>Menginisiasi digitalisasi pencatatan operasional koperasi melalui pengembangan aplikasi web untuk menggantikan rekapitulasi manual.</li>
+                    <li>Meningkatkan akurasi validasi data tagihan, jadwal angsuran nasabah, serta konsolidasi laporan keuangan harian dan mingguan.</li>
+                    <li>Menyelaraskan kebutuhan operasional lapangan dengan fitur sistem informasi bersama tim administrasi.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Column -->
+          <div id="pendidikan" class="lg:col-span-5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Latar Belakang Akademik</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">
+              Pendidikan
+            </h2>
+
+            <div class="p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="p-3 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold">
+                  IPK 3.71 / 4.00
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Universitas Nurul Huda</h3>
+                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-0.5">S1 Pendidikan Teknologi Informasi</p>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">Okt 2021 – Jun 2026</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Fokus Studi &amp; Kompetensi</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Pengembangan Aplikasi Berbasis Web, Pengembangan Aplikasi Berbasis Mobile, Rekayasa Perangkat Lunak (Extreme Programming), serta Perancangan &amp; Manajemen Basis Data.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KONTAK ==================== -->
+    <section id="kontak" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-slate-900 dark:bg-slate-900 border border-slate-800 p-8 sm:p-12 text-white relative overflow-hidden">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">Mari Berkolaborasi</span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Tertarik Bekerja Sama atau Mendiskusikan Posisi Developer?
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Saya terbuka untuk peluang kerja <strong>Full-Time</strong>, <strong>Kontrak</strong>, maupun <strong>Freelance</strong> pada posisi <em>Full-Stack</em>, <em>Back-End</em>, atau <em>Front-End Developer</em> (siap bekerja secara <strong>Remote / WFH</strong> maupun <strong>On-site</strong>).
+              </p>
+              <div class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-400 pt-1">
+                <svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Domisili: OKU Timur, Sumatera Selatan (Siap Remote / WFH maupun On-site)</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Email Copy Card -->
+              <div class="p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="font-mono text-xs text-slate-400">Email Resmi</span>
+                  <p class="font-semibold text-sm text-white mt-1 break-all" id="email-text">prasetyoadip7@gmail.com</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                    </svg>
+                    <span>Salin Email</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- WhatsApp Card -->
+              <div class="p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-col justify-between gap-4">
+                <div>
+                  <span class="font-mono text-xs text-slate-400">WhatsApp</span>
+                  <p class="font-semibold text-sm text-white mt-1">+62 858-3216-3528</p>
+                </div>
+                <a
+                  href="https://wa.me/6285832163528"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+                >
+                  <span>Chat WhatsApp</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- GitHub Card -->
+              <div class="sm:col-span-2 p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-xs text-slate-400">GitHub Profile &amp; Repositories</span>
+                  <p class="font-semibold text-sm text-white mt-1">github.com/Prasetyoadip7</p>
+                </div>
+                <a
+                  href="https://github.com/Prasetyoadip7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition"
+                >
+                  <span>Lihat GitHub</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> <strong>Adip Prasetyo</strong> (<span class="font-mono">apcode</span>). Seluruh hak cipta dilindungi.</p>
+      <p class="font-mono text-xs">Built with Semantic HTML, Tailwind CSS &amp; Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL STUDI KASUS TEKNIS ==================== -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold mb-2">
+            Studi Kasus Teknis
+          </span>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Tutup modal"
+          class="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-sm text-slate-600 dark:text-slate-300">
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span> Masalah &amp; Tantangan Operasional
+          </h4>
+          <p id="modal-problem" class="leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span> Solusi Arsitektur &amp; Implementasi
+          </h4>
+          <p id="modal-architecture" class="leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Fitur Utama yang Dikembangkan
+          </h4>
+          <ul id="modal-features" class="space-y-1.5 list-disc pl-5"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2">Tech Stack</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <a
+          id="modal-live-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+        >
+          <span id="modal-live-label">Buka Aplikasi Live</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
+
+        <button
+          id="close-modal-footer-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg text-xs sm:text-sm font-medium"
+  >
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-message">Email berhasil disalin ke clipboard!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Dark / Light Theme Toggle
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // 3. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 4. Project Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Update active button styles
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700', 'dark:text-slate-300');
+
+          // Filter cards
+          projectCards.forEach(card => {
+            const categories = (card.getAttribute('data-categories') || '').split(' ');
+            if (selectedFilter === 'all' || categories.includes(selectedFilter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 5. Case Study Modal Data & Handlers
+      const caseStudies = {
+        onefinance: {
+          badge: 'SaaS Web App • Live Production',
+          title: 'OneFinance — Sistem Informasi Koperasi Multi-Cabang',
+          problem: 'Pencatatan data nasabah, pengajuan pinjaman, perhitungan bunga/cicilan, serta rekapitulasi penagihan mingguan sebelumnya dilakukan secara manual di masing-masing unit. Hal ini berisiko menimbulkan selisih hitung, keterlambatan rekapitulasi laporan pusat, serta sulitnya melacak riwayat angsuran secara real-time.',
+          architecture: 'Membangun aplikasi web terpusat menggunakan PHP 8 dan Laravel 12 dengan skema database relasional MySQL yang mendukung isolasi dan sinkronisasi data multi-cabang. Menerapkan kontrol hak akses berbasis peran (RBAC) serta validasi transaksi atomik agar saldo pinjaman dan setoran selalu konsisten.',
+          features: [
+            'Sinkronisasi data operasional antar-cabang secara terpusat dan real-time.',
+            'Manajemen profil nasabah, pengajuan pinjaman, dan verifikasi kelayakan.',
+            'Kalkulasi otomatis pokok pinjaman, jasa/bunga, tenor, dan sisa saldo angsuran.',
+            'Penjadwalan otomatis Daftar Tagihan Mingguan (DKH) bagi petugas lapangan.',
+            'Validasi transaksi pembayaran harian/mingguan dan laporan keuangan terstruktur.'
+          ],
+          stack: ['PHP 8', 'Laravel 12', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'REST API'],
+          liveUrl: 'https://onefinance-app.web.id',
+          liveLabel: 'Kunjungi onefinance-app.web.id'
+        },
+        siamu: {
+          badge: 'Academic Information System • Live Production',
+          title: 'SIAMU — Sistem Informasi Akademik Sekolah Berbasis Web',
+          problem: 'Pengelolaan data induk siswa, pembagian jadwal mengajar guru, penataan rombongan belajar, hingga rekapitulasi nilai akademik masih tersebar dan membutuhkan akses cepat baik dari komputer sekolah maupun perangkat ponsel.',
+          architecture: 'Dikembangkan menggunakan metode Extreme Programming (XP) untuk mempercepat iterasi fitur sesuai kebutuhan pengguna sekolah. Arsitektur back-end dibangun di atas Laravel dan MySQL/MariaDB dengan relasi entitas akademik yang ternormalisasi dan antarmuka responsif.',
+          features: [
+            'Pengelolaan master data siswa, guru, kelas, tahun ajaran, dan mata pelajaran.',
+            'Penyusunan jadwal pelajaran terintegrasi serta manajemen penilaian akademik.',
+            'Sistem autentikasi dan hak akses bertingkat (RBAC) untuk Admin, Guru, dan Siswa.',
+            'Antarmuka web responsif (mobile-friendly) untuk kemudahan akses di berbagai perangkat.'
+          ],
+          stack: ['PHP', 'Laravel', 'MySQL/MariaDB', 'JavaScript', 'HTML5', 'CSS3', 'Extreme Programming (XP)'],
+          liveUrl: 'https://siamuapp.my.id',
+          liveLabel: 'Kunjungi siamuapp.my.id'
+        },
+        apcode: {
+          badge: 'Custom Web & Mobile Development',
+          title: 'apcode — Layanan Pengembangan Sistem Informasi & Aplikasi Kustom',
+          problem: 'Banyak pelaku UMKM maupun institusi lokal masih mengandalkan pencatatan manual atau spreadsheet terpisah yang menghambat kecepatan operasional dan pelaporan data.',
+          architecture: 'Merancang arsitektur perangkat lunak end-to-end mulai dari analisis alur bisnis, perancangan ERD database relasional, pengembangan RESTful API di sisi server (Laravel 12), hingga antarmuka web modern (TypeScript & Angular) serta integrasi Android.',
+          features: [
+            'Digitalisasi alur kerja bisnis dan sistem informasi manajemen kustom sesuai kebutuhan klien.',
+            'Pengembangan RESTful API yang terstandarisasi untuk integrasi aplikasi web dan mobile.',
+            'Perancangan database relasional yang efisien, aman, dan mudah dikembangkan.',
+            'Deployment produksi, konfigurasi server, serta pemeliharaan sistem berkelanjutan.'
+          ],
+          stack: ['PHP', 'Laravel 12', 'TypeScript', 'Angular', 'REST API', 'MySQL', 'Android Studio'],
+          liveUrl: 'https://github.com/Prasetyoadip7',
+          liveLabel: 'Lihat Kode di GitHub'
+        }
+      };
+
+      const modal = document.getElementById('case-study-modal');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalProblem = document.getElementById('modal-problem');
+      const modalArchitecture = document.getElementById('modal-architecture');
+      const modalFeatures = document.getElementById('modal-features');
+      const modalStack = document.getElementById('modal-stack');
+      const modalLiveLink = document.getElementById('modal-live-link');
+      const modalLiveLabel = document.getElementById('modal-live-label');
+
+      function openCaseStudy(key) {
+        const data = caseStudies[key];
+        if (!data) return;
+
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalProblem.textContent = data.problem;
+        modalArchitecture.textContent = data.architecture;
+
+        modalFeatures.innerHTML = '';
+        data.features.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          modalFeatures.appendChild(li);
+        });
+
+        modalStack.innerHTML = '';
+        data.stack.forEach(tech => {
+          const span = document.createElement('span');
+          span.className = 'px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-medium text-slate-700 dark:text-slate-200';
+          span.textContent = tech;
+          modalStack.appendChild(span);
+        });
+
+        modalLiveLink.href = data.liveUrl;
+        modalLiveLabel.textContent = data.liveLabel;
+
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeCaseStudy() {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.querySelectorAll('.open-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => openCaseStudy(btn.getAttribute('data-project')));
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeCaseStudy);
+      document.getElementById('close-modal-footer-btn').addEventListener('click', closeCaseStudy);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCaseStudy();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy();
+      });
+
+      // 6. Copy Email with Toast Notification
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-4', 'opacity-0');
+        }, 3000);
+      }
+
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'prasetyoadip7@gmail.com';
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email prasetyoadip7@gmail.com berhasil disalin!');
+        } catch (err) {
+          showToast('Email: prasetyoadip7@gmail.com');
+        }
+        document.body.removeChild(tempInput);
+      });
+    });
+  </script>
+</body>
+</html>
